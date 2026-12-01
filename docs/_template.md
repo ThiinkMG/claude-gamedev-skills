@@ -181,6 +181,9 @@ HOUSE STYLE
 
 ---
 
-<!-- FOOTER — keep on every page, update the date. -->
+<!-- FOOTER — keep on every page, update the date.
+     The ../index.md below is correct for a page in docs/skills/, which is where this
+     template gets copied. It does NOT resolve from docs/_template.md itself, so ignore
+     a link checker flagging it here. For a page at the docs/ root, use index.md. -->
 
 *Part of the [Claude Game Dev Skills](../index.md) reference. Last updated: <YYYY-MM-DD>.*
