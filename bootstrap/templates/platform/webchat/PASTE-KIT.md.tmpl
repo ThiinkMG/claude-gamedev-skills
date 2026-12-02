@@ -1,0 +1,89 @@
+# Your setup kit — nothing was installed
+
+**I cannot write files where this conversation is running, so nothing has been installed.** Everything below is what I *would* have written. Save what you want, where you want it.
+
+If you later run the same prompt in Claude Code, Cursor or Windsurf, it will install properly — and your answers are recorded below, so you will not be asked twice.
+
+---
+
+## 1. Your answers
+
+Keep this. It is the part that is tedious to reproduce.
+
+| Question | Your answer |
+|---|---|
+| Install scope | {{MODE}} |
+| Platform | {{PLATFORM}} |
+| Profile | {{PROFILE_MODE}} |
+| Building | {{PROJECT_SUMMARY}} |
+| Engine | {{ENGINE}} |
+| Needs generating | {{ASSET_NEEDS}} |
+| Experience — 3D | {{SKILL_3D}} |
+| Experience — code | {{SKILL_CODE}} |
+| Intent | {{INTENT}} |
+| Budget and time | {{BUDGET_TIME}} |
+| You also said | {{FREE_TEXT}} |
+
+---
+
+## 2. Where these go, if you install by hand
+
+| File | Path |
+|---|---|
+| `start-game-dev/SKILL.md` | `~/.claude/skills/start-game-dev/SKILL.md` |
+| `49-game-dev/SKILL.md` | `~/.claude/skills/49-game-dev/SKILL.md` |
+| `49-game-dev/scripts/studio.py` | `~/.claude/skills/49-game-dev/scripts/studio.py` |
+| `ai-gamedev-workflow/SKILL.md` | `~/.claude/skills/ai-gamedev-workflow/SKILL.md` |
+| `config.json` | `~/.claude/gamedev/config.json` |
+
+On Windows, `~` is `C:\Users\<you>`.
+
+After saving them, run `/skills` in Claude Code to confirm all three appear, then `/reload-skills` if any are missing.
+
+**You can skip all of this** by downloading the repo instead — the files are at [`bootstrap/skills/`](https://github.com/ThiinkMG/claude-gamedev-skills/tree/main/bootstrap/skills), and copying four files is faster than pasting four files.
+
+---
+
+## 3. Your project context
+
+Save as `PROJECT-CONTEXT.md` in your project root. This is the file the workflow skill reads at the start of every session.
+
+```markdown
+{{PROJECT_CONTEXT_BODY}}
+```
+
+---
+
+## 4. Your state file
+
+Save as `~/.claude/gamedev/config.json`. It tells a later install what you already decided.
+
+```json
+{{STATE_JSON}}
+```
+
+---
+
+## 5. Your profile
+
+{{PROFILE_SECTION}}
+
+---
+
+## What is switched off, and why
+
+{{SWITCHED_OFF}}
+
+Each of those is a dependency that was absent or unreachable, not something broken. The command to enable it is listed beside it.
+
+---
+
+## One next step
+
+**Download the repo and re-run the prompt in a tool with filesystem access.** That installs everything properly, reads your answers from the state file above, and skips the questions you have already answered.
+
+If you would rather stay here: save section 3 and paste it at the start of a new chat whenever you work on this project. It carries the stack and the decisions, which is most of the value.
+
+---
+
+<!-- claude-gamedev-skills bootstrap v{{BOOTSTRAP_VERSION}} · {{DATE}} · spec 1 -->

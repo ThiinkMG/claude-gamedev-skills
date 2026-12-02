@@ -53,6 +53,7 @@ These are not game-specific. They are installed once at the games root and every
 
 ### Start here
 
+- **[Install these skills with your own AI](bootstrap.md)** — paste one prompt and it sets itself up, tailored to you
 - **[Game Dev Learning Center (Notion)](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd)** — the guided course: start here, learning path, topic guides
 - **[Quick Setup Guide](setup.md)** — install the skills and run your first workflow
 - **[Slash Command Glossary](slash-commands.md)** — every command and its arguments, on one page

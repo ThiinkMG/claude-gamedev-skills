@@ -1,0 +1,202 @@
+{
+  "bootstrap_version": "1.0.0",
+  "spec_version": 1,
+  "generated": "2026-12-01",
+  "repo": "https://github.com/ThiinkMG/claude-gamedev-skills",
+  "raw_base": "https://raw.githubusercontent.com/ThiinkMG/claude-gamedev-skills/main/bootstrap/",
+  "license": {
+    "bootstrap": "MIT",
+    "docs": "CC-BY-4.0"
+  },
+  "entrypoint": "INSTALL.md",
+  "fetch_first": [
+    "spec/01-locate.md",
+    "spec/02-state.md",
+    "spec/03-survey.md",
+    "spec/09-paths.md"
+  ],
+  "fetch_on_demand": [
+    "spec/04-interview.md",
+    "spec/05-plan-card.md",
+    "spec/06-write.md",
+    "spec/07-handoff.md",
+    "spec/08-platforms.md",
+    "spec/12-uninstall.md",
+    "checks/preflight.md"
+  ],
+  "installs": [
+    "start-game-dev",
+    "49-game-dev",
+    "ai-gamedev-workflow"
+  ],
+  "points_at_only": [
+    "threatlens",
+    "1password-secrets",
+    "the-narrator",
+    "legal-*",
+    "universal-session-learner",
+    "ffmpeg-skill",
+    "anthropic-skills:deep-research",
+    "ccgs-template"
+  ],
+  "never_distributed": [
+    "_analysis/"
+  ],
+  "tokens": [
+    "{{GAMES_ROOT}}",
+    "{{KNOWLEDGE_ROOT}}",
+    "{{PROFILE_PATH}}",
+    "{{SKILLS_DIR}}"
+  ],
+  "ccgs_upstream": "https://github.com/Donchitos/Claude-Code-Game-Studios.git",
+  "ccgs_pin": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+  "tiers": {
+    "1": "claude-code",
+    "2": "cursor-windsurf",
+    "3": "agentic-ide",
+    "4": "web-chat",
+    "5": "non-interactive"
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "0078e976a34a1e2244e1ad525800723153d2a0608f93245110b093748cee9cc9",
+      "bytes": 1897
+    },
+    {
+      "path": "INSTALL.md",
+      "sha256": "0dd8445285709029a6e8ea56dd5f487bb749ee6cf165c6177283dcf95e3bcb66",
+      "bytes": 7756
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c26fb298f5872cb21e10bf9c180542f7d8ab7f3868ed118f512f2e535fa4f73d",
+      "bytes": 1271
+    },
+    {
+      "path": "PROMPT-OFFLINE.md",
+      "sha256": "2fd49e2c63856cb08ce682cadfd37b1289d9cb357a41e1f5a80a69051384dfd0",
+      "bytes": 4690
+    },
+    {
+      "path": "PROMPT.md",
+      "sha256": "197cfc3ca0b3dcf2d7adca24bc5db4932333b80dbcc155b6061b1437e85aafe8",
+      "bytes": 2737
+    },
+    {
+      "path": "checks/preflight.md",
+      "sha256": "c0f1c0a7983694caac810d2838a2b050a6001e1580478985980eda243f037b41",
+      "bytes": 3045
+    },
+    {
+      "path": "knowledge/AI-Game-Dev-Workflows-2026.md",
+      "sha256": "2b8f1232c67fc3ba45c5335ca92c4830d6ebbb092e24922ba05846eef93ba842",
+      "bytes": 171459
+    },
+    {
+      "path": "knowledge/PROJECT-INTAKE.md",
+      "sha256": "1510b4697ff2050de5061270a83d323d8e88676a1da111c3aefaf4d6548c0373",
+      "bytes": 7472
+    },
+    {
+      "path": "knowledge/VIDEO-INDEX.md",
+      "sha256": "ab6a5b286acceb1d9484aeb033f28ef062b86f0a021bc9f20ce64ac16d213d47",
+      "bytes": 26069
+    },
+    {
+      "path": "knowledge/_projects/README.md",
+      "sha256": "2caf066d9dbad93ef8013a631f881c27905ee04e03baa38182cecefbd0f0ed7e",
+      "bytes": 543
+    },
+    {
+      "path": "knowledge/_templates/DAY-ONE-KIT.md",
+      "sha256": "9c9eab3457acb5d2f9479c7e74ab75a049fe79716401fa1d8adb472d3ec7e21d",
+      "bytes": 6637
+    },
+    {
+      "path": "knowledge/_templates/PROJECT-CONTEXT-template.md",
+      "sha256": "75b479096894babc9dfe5ae079c7c1abdbaa117863beb6407420d24089db95de",
+      "bytes": 4166
+    },
+    {
+      "path": "skills/49-game-dev/SKILL.md",
+      "sha256": "2178da04925d724c6567e6a247b5ac22aedf28eb8d61401a65eff16f785d6fd4",
+      "bytes": 12126
+    },
+    {
+      "path": "skills/49-game-dev/scripts/studio.py",
+      "sha256": "22ef88b6032f8ba74d9e852d086575341824a9b97d1045eb71b29410a2a7fa00",
+      "bytes": 30822
+    },
+    {
+      "path": "skills/ai-gamedev-workflow/SKILL.md",
+      "sha256": "e92e6f5d7725783c310c3be4158fa15c9c25dbaa16f4d5efe6e38a9c03a13c1b",
+      "bytes": 9397
+    },
+    {
+      "path": "skills/start-game-dev/SKILL.md",
+      "sha256": "e171d06c1d180bfd1b81b142de45c1b60e36fc1ae50b78321ce3a5aa63fa0b80",
+      "bytes": 3973
+    },
+    {
+      "path": "spec/01-locate.md",
+      "sha256": "d848484afb1279815b2acdfefa11c8f9f0ad6a66963c20e19c35d8f38f69c60e",
+      "bytes": 3020
+    },
+    {
+      "path": "spec/02-state.md",
+      "sha256": "907a72cbccdbe980d93ab7ed197c9f78f0af71880d7b6dbc8a781f053f9e8284",
+      "bytes": 4031
+    },
+    {
+      "path": "spec/03-survey.md",
+      "sha256": "febc07f18a3f2121de0291d26ee2d8c2eedf7a4969cc53ff788a634323754ed8",
+      "bytes": 4038
+    },
+    {
+      "path": "spec/04-interview.md",
+      "sha256": "09f8e18d23ef7e65c97c4167f2bf96181521d8e3ccbd9aa4652e5886730e086e",
+      "bytes": 7522
+    },
+    {
+      "path": "spec/05-plan-card.md",
+      "sha256": "5fe0d1a6a45637120aab1820019310ee27578b770d18f6ba5300108241388125",
+      "bytes": 4306
+    },
+    {
+      "path": "spec/06-write.md",
+      "sha256": "040079064e5b565037762fcf11e57123285086a75341acd2ec8b9446eac4e703",
+      "bytes": 3477
+    },
+    {
+      "path": "spec/07-handoff.md",
+      "sha256": "97227fcde0f97962114cd61fd54d0fb04df34aee75aec4d8d5163fc0dbb63b70",
+      "bytes": 2703
+    },
+    {
+      "path": "spec/08-platforms.md",
+      "sha256": "ca72410b5e8708a141795c345b8bf0c5c190e96d1008a416393d7ba4df13801d",
+      "bytes": 5050
+    },
+    {
+      "path": "spec/09-paths.md",
+      "sha256": "ce3e6e221e8a0dd01ed7dd1932e0afb5ce2a48131dd344831e00e5798026fd73",
+      "bytes": 3409
+    },
+    {
+      "path": "spec/12-uninstall.md",
+      "sha256": "a264e161a66ad28b2c365d9b4e0af0e5d71f41109770851bf64b268237a1f3f9",
+      "bytes": 4374
+    },
+    {
+      "path": "templates/platform/webchat/PASTE-KIT.md.tmpl",
+      "sha256": "9daffda35e67e548ce2518cd6aea4e93eb821edfb74a9f9f483b1df5698a9c0c",
+      "bytes": 2817
+    },
+    {
+      "path": "templates/state/config.json.tmpl",
+      "sha256": "2958dfd381be6c5eef79f222d64be87b0d56c13ddb14f7feb194e3192dcfcf80",
+      "bytes": 787
+    }
+  ]
+}
