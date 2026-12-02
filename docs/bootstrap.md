@@ -125,4 +125,6 @@ The skill files are at [`bootstrap/skills/`](https://github.com/ThiinkMG/claude-
 
 ---
 
+---
+
 *Part of the [Claude Game Dev Skills](index.md) reference. Last updated: 2026-12-02.*
