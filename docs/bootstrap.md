@@ -33,7 +33,7 @@ That second sentence matters. Without it some models read a couple of headings a
 |---|---|
 | Where to install | All your projects · just this one · **show me and write nothing** · **don't install, and remember that** |
 | Which tool you're using | Pre-filled from the evidence; you confirm |
-| Whether to save a profile | Re-derive each run · save and reuse · no profile |
+| Whether to save a [profile](user-profile.md) | Re-derive each run · save and reuse · no profile |
 | About your project | Only if a project is involved |
 
 **3. It shows you a card listing every file it would create** — with where each value came from, which files it would back up first, and what it is leaving alone. Then one question: save, change something, or don't save.

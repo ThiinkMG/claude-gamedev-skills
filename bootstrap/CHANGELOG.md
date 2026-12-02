@@ -3,6 +3,43 @@
 Append-only. A re-run compares the version stamped in your installed files against
 `bootstrap_version` in `manifest.json`, and shows you the entries in between.
 
+## 1.1.0 — 2026-12-02
+
+The profile layer. Optional, local, and off by default.
+
+**Added**
+
+- A user profile: nine files plus a self-ignoring `.gitignore`, holding durable facts about
+  the person so they stop re-explaining themselves on every project. `experience.md` records
+  dated evidence rather than a grade, and `working-style.md` holds the agreements that were
+  previously hardcoded identically into every project context.
+- `spec/10-profile.md`, with the rule that reconciles a cross-project profile against the
+  four places this system says projects never share state. The profile is defined as a
+  fourth shared tier with an enumerated MAY and MUST NOT list, so it cannot become a second
+  home for project decisions. The same rule is pasted into `ai-gamedev-workflow`'s own rules
+  block, because whoever edits one will not see the other.
+- `spec/15-privacy.md`: the disclosure shown *before* the consent question, a plain
+  statement that there is no telemetry and no network call beyond fetching the repo, and a
+  pre-write secrets guard that refuses any key-shaped string and names the line without
+  printing it.
+- `gamedev-profile-keeper`, an agent template that proposes profile changes as diffs and
+  writes only on approval. Declares `name` and `description` only, per the one precedent
+  for an agent a skill writes.
+- `docs/user-profile.md` for readers, including how to delete it.
+
+**The boundary, in one line**
+
+Would this fact still be true if you abandoned every project and started something
+unrelated tomorrow? Yes is profile material; no belongs in that project's context. So
+"I own a Tripo subscription" is a profile fact and "this game uses Tripo for characters"
+is not.
+
+**CI**
+
+Now also fails the build if an agent template uses `allowed-tools:` instead of `tools:`,
+or carries a skill-only key. An agent with the wrong key set loads fine and can then do
+nothing, which is the easiest mistake here and the hardest to notice.
+
 ## 1.0.0 — 2026-12-02
 
 First release.

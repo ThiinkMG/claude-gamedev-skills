@@ -1,0 +1,16 @@
+# Decisions
+
+<!-- claude-gamedev-skills bootstrap v{{BOOTSTRAP_VERSION}} · {{DATE}} · spec 1 -->
+
+**Append only.** Never rewrite or delete a row. The reasoning is the part worth keeping — a changed value without its reason is just a value.
+
+| Date | What changed | Who asked | Propagated to |
+|---|---|---|---|
+| {{DATE}} | Profile created from setup | you, during install | — |
+
+## Conventions
+
+- **Date every row** in ISO form, so the table sorts.
+- **"Who asked"** is `you` when you said it, or `inferred, you approved` when an AI proposed it and you agreed. Nothing is written here that you did not approve.
+- **"Propagated to"** lists any file outside this folder that changed as a result. Blank means nothing else was touched.
+- **A reverted change gets its own row**, rather than an edit to the original. The history of what you tried and undid is worth as much as the current value.
