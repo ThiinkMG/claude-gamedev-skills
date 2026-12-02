@@ -35,28 +35,38 @@ Plus seven universal agents — session logging, security auditing, secrets, vid
 docs/
 ├── index.md                 Home
 ├── setup.md                 Quick Setup Guide
-├── _template.md             The 13-section page template
 ├── glossary.md
 ├── slash-commands.md
 ├── augment-and-tailor.md
 ├── mcp-servers.md
 ├── related-tools.md
-└── skills/                  One page per skill
+├── skills/                  One page per skill
+├── _template.md             The 13-section page template (not published)
+└── _config.yml              Jekyll config for the published site
+.github/workflows/
+└── pages.yml                Builds docs/ and deploys Pages on merge
+LICENSE                     CC BY 4.0
 ```
 
 Every skill page uses the same 13 sections in the same order, so you can jump straight to what you need. If you only read two, read **"When to use (and when not to)"** and **"Things to keep in mind"**.
 
-## Enabling GitHub Pages
+## GitHub Pages
 
-This has to happen **after** the first pull request is merged — a pull request alone cannot publish a site.
+**Publishing is automated.** A workflow at `.github/workflows/pages.yml` builds `docs/` with Jekyll and deploys it, and it runs `actions/configure-pages` with `enablement: true` — so Pages switches itself on the first time the workflow succeeds on `main`. There is nothing to set in Settings.
 
-1. Merge the documentation pull request into `main`.
-2. Go to **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**.
-4. Set the branch to `main` and the folder to `/docs`.
-5. Save, and wait for the first build.
+It triggers on a push to `main` that touches `docs/`, or manually from the Actions tab.
 
-See [GitHub's own documentation](https://docs.github.com/en/pages) for the current steps.
+If you would rather do it by hand, the branch route still works: **Settings → Pages → Deploy from a branch → `main` + `/docs`**. See [GitHub's documentation](https://docs.github.com/en/pages) for the current steps.
+
+### Why `_template.md` isn't on the published site
+
+Jekyll skips files beginning with an underscore, so the page template is deliberately absent from the built site while staying readable [here on GitHub](docs/_template.md). It is an authoring artifact, not a page.
+
+## License
+
+The documentation in this repository is licensed under [CC BY 4.0](LICENSE) — reuse and adapt it, with attribution.
+
+The skills it documents are personal tooling and are not distributed here. The CCGS project template is upstream third-party work with its own licence: [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios).
 
 ## A note on sources
 
@@ -73,5 +83,3 @@ Guidance referenced here comes from **27 analysed tutorial videos**, catalogued 
 ## Status
 
 Documentation for a personal skill suite, published as a reference. The skills themselves are not distributed here — the pages tell you what each one does and how to set up your own.
-
-The CCGS project template is upstream third-party work: [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios).

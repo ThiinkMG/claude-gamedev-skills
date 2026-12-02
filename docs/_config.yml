@@ -1,0 +1,31 @@
+title: Claude Game Dev Skills
+description: >-
+  Beginner-friendly reference documentation for a suite of Claude Code skills
+  for building games with AI.
+theme: jekyll-theme-primer
+
+# Relative links between .md files resolve on the published site as well as on
+# GitHub, so the same link works in both places.
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+
+# Markdown
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+# index.md is the home page
+permalink: pretty
+
+# Files starting with an underscore are already excluded by Jekyll, which is
+# why _template.md is not published — it is an authoring artifact, not a page.
+# It stays readable on GitHub itself.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
