@@ -199,5 +199,5 @@
       "bytes": 787
     }
   ],
-  "hash_note": "sha256 and bytes are of the content with CRLF normalised to LF, so they match on any platform"
+  "hash_note": "sha256 and bytes are of the file read with universal newlines (CRLF normalised to LF), so they agree on any platform"
 }

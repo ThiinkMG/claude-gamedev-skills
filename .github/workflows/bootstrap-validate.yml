@@ -73,12 +73,12 @@ jobs:
           listed = {f["path"] for f in m["files"]}
 
           def digest(path):
-              # Normalise CRLF to LF before hashing. A Windows working copy and a
-              # Linux checkout hold different bytes for the same committed content,
-              # so a raw hash would fail here for files that were never edited.
-              return hashlib.sha256(io.open(path, "rb").read().replace(b"
-", b"
-")).hexdigest()
+              # Read with universal newlines, so CRLF becomes LF before hashing.
+              # A Windows working copy and a Linux checkout hold different bytes
+              # for the same committed content, so a raw byte hash can never
+              # agree across the two.
+              text = io.open(path, encoding="utf-8", newline=None).read()
+              return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
           for f in m["files"]:
               if not os.path.exists(f["path"]):
