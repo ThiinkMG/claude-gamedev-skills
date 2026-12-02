@@ -1,0 +1,58 @@
+name: Deploy docs to GitHub Pages
+
+# Builds docs/ with Jekyll and publishes it to GitHub Pages.
+#
+# `configure-pages` runs with `enablement: true`, so Pages turns itself on the
+# first time this workflow succeeds on the default branch — there is nothing to
+# switch on by hand in Settings.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a queued run finish rather than cancelling it, so a deploy is never
+# interrupted half-published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages (enables it on first successful run)
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Build the site from docs/
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
