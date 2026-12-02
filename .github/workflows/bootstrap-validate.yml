@@ -71,11 +71,19 @@ jobs:
           m = json.load(io.open("manifest.json", encoding="utf-8"))
           fail = False
           listed = {f["path"] for f in m["files"]}
+
+          def digest(path):
+              # Normalise CRLF to LF before hashing. A Windows working copy and a
+              # Linux checkout hold different bytes for the same committed content,
+              # so a raw hash would fail here for files that were never edited.
+              return hashlib.sha256(io.open(path, "rb").read().replace(b"
+", b"
+")).hexdigest()
+
           for f in m["files"]:
               if not os.path.exists(f["path"]):
                   print(f"::error::manifest lists {f['path']}, which does not exist"); fail = True; continue
-              h = hashlib.sha256(io.open(f["path"], "rb").read()).hexdigest()
-              if h != f["sha256"]:
+              if digest(f["path"]) != f["sha256"]:
                   print(f"::error file=bootstrap/{f['path']}::sha256 differs from the manifest. Regenerate it."); fail = True
           on_disk = set()
           for root, dirs, names in os.walk("."):

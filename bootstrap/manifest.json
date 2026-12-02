@@ -70,8 +70,8 @@
     },
     {
       "path": "LICENSE",
-      "sha256": "c26fb298f5872cb21e10bf9c180542f7d8ab7f3868ed118f512f2e535fa4f73d",
-      "bytes": 1271
+      "sha256": "20d0350e7e6f558f082bfa6247e60258240d25c1f51d8732e1c8fe83cac2f106",
+      "bytes": 1245
     },
     {
       "path": "PROMPT-OFFLINE.md",
@@ -90,8 +90,8 @@
     },
     {
       "path": "knowledge/AI-Game-Dev-Workflows-2026.md",
-      "sha256": "2b8f1232c67fc3ba45c5335ca92c4830d6ebbb092e24922ba05846eef93ba842",
-      "bytes": 171459
+      "sha256": "a2029a24704e6cd97d14613bb6f35529dfa76e48b05d00d850b2d5d709b1f007",
+      "bytes": 169879
     },
     {
       "path": "knowledge/PROJECT-INTAKE.md",
@@ -135,8 +135,8 @@
     },
     {
       "path": "skills/start-game-dev/SKILL.md",
-      "sha256": "e171d06c1d180bfd1b81b142de45c1b60e36fc1ae50b78321ce3a5aa63fa0b80",
-      "bytes": 3973
+      "sha256": "fd40789509b1eb7df30fde5679a4cbdcea20c46c7780fba78d8f630d16c68936",
+      "bytes": 3920
     },
     {
       "path": "spec/01-locate.md",
@@ -198,5 +198,6 @@
       "sha256": "2958dfd381be6c5eef79f222d64be87b0d56c13ddb14f7feb194e3192dcfcf80",
       "bytes": 787
     }
-  ]
+  ],
+  "hash_note": "sha256 and bytes are of the content with CRLF normalised to LF, so they match on any platform"
 }
