@@ -158,6 +158,7 @@ Install them the same way as Step 2 and 3. The deep-research one is already avai
 
 ## What to read next
 
+- [**Game Dev Learning Center**](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd) — if you'd rather be walked through it in order than look things up. Its learning path picks up exactly where this guide ends
 - [`/start-game-dev`](skills/start-game-dev.md) — the front door, in full
 - [Slash Command Glossary](slash-commands.md) — every command on one page
 - [Glossary](glossary.md) — if any term above was unfamiliar

@@ -4,6 +4,8 @@
 
 New here? Start with the [Quick Setup Guide](setup.md), then read [`/start-game-dev`](skills/start-game-dev.md) — it's the only command you need to remember.
 
+> 🎓 **Prefer to be taught rather than to look things up?** The [**Game Dev Learning Center**](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd) is the companion wiki: a start-here page, a six-stage learning path from beginner to shipped, a searchable skills directory and six topic guides. This site is the reference; that one is the course.
+
 ---
 
 ## Overview
@@ -51,6 +53,7 @@ These are not game-specific. They are installed once at the games root and every
 
 ### Start here
 
+- **[Game Dev Learning Center (Notion)](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd)** — the guided course: start here, learning path, topic guides
 - **[Quick Setup Guide](setup.md)** — install the skills and run your first workflow
 - **[Slash Command Glossary](slash-commands.md)** — every command and its arguments, on one page
 - **[Glossary](glossary.md)** — plain-language definitions of the jargon
@@ -68,6 +71,16 @@ These are not game-specific. They are installed once at the games root and every
 - [GitHub Pages docs](https://docs.github.com/en/pages) — how this site is published
 
 ---
+
+## Two places, two jobs
+
+| | This site (GitHub) | [Learning Center (Notion)](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd) |
+|---|---|---|
+| **For** | Looking something up | Being taught in order |
+| **Depth** | Complete reference, 13 sections per skill | Summaries that link back here |
+| **Use when** | You know what you need | You don't yet know what you need |
+
+Nothing is duplicated between them. The Notion pages summarise and link to these pages for the full detail, so neither goes stale while the other is updated.
 
 ## How to read a skill page
 

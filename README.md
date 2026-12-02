@@ -4,6 +4,8 @@ Beginner-friendly reference documentation for a suite of [Claude Code](https://c
 
 **📖 Read the docs: [docs/index.md](docs/index.md)** — or browse the published site once GitHub Pages is enabled.
 
+**🎓 Prefer a guided course? [Game Dev Learning Center](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd)** — the companion Notion wiki: start-here page, a six-stage learning path, a skills directory and six topic guides. This repo is the reference; that is the course.
+
 ---
 
 ## What this is
@@ -27,6 +29,7 @@ Plus seven universal agents — session logging, security auditing, secrets, vid
 | [Glossary](docs/glossary.md) | The jargon, in plain language |
 | [Augment & Tailor](docs/augment-and-tailor.md) | Copy-paste prompts to adapt the skills to your project |
 | [MCP Servers](docs/mcp-servers.md) | The three that matter for game work |
+| [Game Dev Learning Center](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd) | The guided course, in Notion |
 | [Related Tools](docs/related-tools.md) | Adjacent tooling, with honest install-state notes |
 
 ## Repository layout
