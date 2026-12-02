@@ -2,6 +2,8 @@
 
 **Beginner-friendly reference documentation for a suite of Claude Code skills that help you build games with AI.**
 
+*Reading this on GitHub? There is a published version at <https://thiinkmg.github.io/claude-gamedev-skills/>.*
+
 New here? Start with the [Quick Setup Guide](setup.md), then read [`/start-game-dev`](skills/start-game-dev.md) — it's the only command you need to remember.
 
 > 🎓 **Prefer to be taught rather than to look things up?** The [**Game Dev Learning Center**](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd) is the companion wiki: a start-here page, a six-stage learning path from beginner to shipped, a searchable skills directory and six topic guides. This site is the reference; that one is the course.

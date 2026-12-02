@@ -65,11 +65,18 @@ Every skill page uses the same 13 sections in the same order, so you can jump st
 
 ## GitHub Pages
 
-**Publishing is automated.** A workflow at `.github/workflows/pages.yml` builds `docs/` with Jekyll and deploys it, and it runs `actions/configure-pages` with `enablement: true` — so Pages switches itself on the first time the workflow succeeds on `main`. There is nothing to set in Settings.
+**The site is live at <https://thiinkmg.github.io/claude-gamedev-skills/>**, built by `.github/workflows/pages.yml` on every push to `main` that touches `docs/`.
 
-It triggers on a push to `main` that touches `docs/`, or manually from the Actions tab.
+### If you fork this
 
-If you would rather do it by hand, the branch route still works: **Settings → Pages → Deploy from a branch → `main` + `/docs`**. See [GitHub's documentation](https://docs.github.com/en/pages) for the current steps.
+⚠️ **Pages has to be switched on once by hand.** The workflow runs `actions/configure-pages` with `enablement: true`, which sounds like it removes that step — it does not. The workflow token cannot *create* a Pages site, only configure one that already exists, so a first run on a fresh fork fails with `Create Pages site failed: Resource not accessible by integration`.
+
+Do this once, then the workflow handles every deploy after it:
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. If the `github-pages` environment has a **deployment branch policy**, add `main` to it. A policy created pointing at another branch silently blocks `main`, and the build succeeds while the deploy fails.
+
+See [GitHub's documentation](https://docs.github.com/en/pages) for the current steps.
 
 ### Why `_template.md` isn't on the published site
 

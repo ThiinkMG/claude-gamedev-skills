@@ -2,9 +2,14 @@ name: Deploy docs to GitHub Pages
 
 # Builds docs/ with Jekyll and publishes it to GitHub Pages.
 #
-# `configure-pages` runs with `enablement: true`, so Pages turns itself on the
-# first time this workflow succeeds on the default branch — there is nothing to
-# switch on by hand in Settings.
+# `enablement: true` below does NOT remove the manual step, despite how it reads:
+# the workflow token can configure an existing Pages site but cannot create one.
+# On a fresh fork the first run fails with
+#   Create Pages site failed: Resource not accessible by integration
+# Switch Pages on once under Settings -> Pages -> Source: GitHub Actions, and add
+# `main` to the github-pages environment's deployment branch policy if one exists
+# (a policy pointing at another branch lets the build pass and the deploy fail).
+# After that one step, this workflow handles every deploy.
 
 on:
   push:
