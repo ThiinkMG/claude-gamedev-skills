@@ -64,6 +64,7 @@ These are not game-specific. They are installed once at the games root and every
 ### Go further
 
 - **[Augment & Tailor](augment-and-tailor.md)** — copy-paste prompts to adapt these skills to your own project
+- **[Your profile](user-profile.md)** — the optional folder of facts about you, so you stop re-explaining yourself
 - **[MCP Servers](mcp-servers.md)** — the three that matter for game work, and what each one actually buys you
 - **[Related Tools](related-tools.md)** — the Unreal plugin and `mixamo-mcp`, with honest notes on install state
 

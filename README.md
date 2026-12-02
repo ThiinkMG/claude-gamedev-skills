@@ -38,6 +38,7 @@ Plus seven universal agents — session logging, security auditing, secrets, vid
 | [Slash Command Glossary](docs/slash-commands.md) | Every command on one page |
 | [Glossary](docs/glossary.md) | The jargon, in plain language |
 | [Augment & Tailor](docs/augment-and-tailor.md) | Copy-paste prompts to adapt the skills to your project |
+| [Your profile](docs/user-profile.md) | The optional folder of durable facts about you |
 | [MCP Servers](docs/mcp-servers.md) | The three that matter for game work |
 | [Game Dev Learning Center](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd) | The guided course, in Notion |
 | [Related Tools](docs/related-tools.md) | Adjacent tooling, with honest install-state notes |

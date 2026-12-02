@@ -19,7 +19,7 @@ This spec is split across files so each step stays readable. **Fetch these four 
 
 **Fetch these only when the step that needs them runs:**
 
-`spec/04-interview.md` · `spec/05-plan-card.md` · `spec/06-write.md` · `spec/07-handoff.md` · `spec/08-platforms.md` · `spec/12-uninstall.md` · `checks/preflight.md` · `manifest.json`
+`spec/04-interview.md` · `spec/05-plan-card.md` · `spec/06-write.md` · `spec/07-handoff.md` · `spec/08-platforms.md` · `spec/10-profile.md` · `spec/12-uninstall.md` · `spec/15-privacy.md` · `checks/preflight.md` · `manifest.json`
 
 Base URL for raw files, if you fetched this over HTTP:
 
@@ -72,7 +72,9 @@ Each step has a file. Read it when you get there.
 | 8 | **Write** | `spec/06-write.md` | Only on an explicit yes. Never overwriting. Read back and verify |
 | 9 | **Record & hand off** | `spec/07-handoff.md` | Persist the install, then name **one** next step |
 
-Platform-specific artifacts: `spec/08-platforms.md`. Undoing an install: `spec/12-uninstall.md`.
+Platform-specific artifacts: `spec/08-platforms.md`. The user profile: `spec/10-profile.md`. Consent and the secrets guard: `spec/15-privacy.md`. Undoing an install: `spec/12-uninstall.md`.
+
+⚠️ **Read `spec/15-privacy.md` before asking the profiling question in round 5.** The disclosure comes before the question; a consent question asked before its disclosure is not consent.
 
 ---
 

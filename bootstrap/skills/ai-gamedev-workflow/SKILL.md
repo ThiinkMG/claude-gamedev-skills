@@ -115,3 +115,25 @@ The hardest-won rules from the evidence — apply them while working, not just w
 - **Match effort to task**; maximum effort spawns hidden sub-agents and multiplies spend for no gain.
 - **Licences and performance are the user's to approve.** Several marketplace assets forbid AI use; agents ship 68 shadow-casting lights without noticing.
 - **The model has no taste.** It will validate contradictory aesthetic choices. The user is the Producer.
+
+---
+
+## The user profile, if one exists
+
+A **user profile** is a fourth shared tier, alongside the general guide, the video index and the `_analysis/` cache. It is a folder of durable facts about the *person*, written by the bootstrap installer and kept by the `gamedev-profile-keeper` agent. It may or may not exist; check before relying on it, and carry on normally when it does not.
+
+> ### The no-shared-state rule is about project decisions, not about the person.
+>
+> **The profile MAY carry:** skill and literacy evidence · prior shipped work · non-3D competencies · working-style and verbosity preferences · learning-vs-shipping intent · which LLM subscriptions and tiers they own · which asset accounts they pay for · hardware, GPU and OS · commercial-rights posture · total budget across all projects · hours available per week · long-term goal · risk tolerance.
+>
+> **The profile MUST NOT carry:** an engine choice · a locked tool stack · a muting map · a core loop or pitch · a scope or target · a per-project budget · a genre · any answer to the 8 intake questions · any file path inside a project · any project name or list of projects.
+>
+> **Flow is one-way.** The intake MAY read the profile to **pre-fill and justify a recommendation**. It MUST still ask the question, show the value tagged `from your profile`, and accept a different answer without complaint. `PROJECT-CONTEXT.md` stays authoritative for its own project only, and the profile never reads it back.
+>
+> **Rule 2 above is unchanged.** The profile is not another project. If a value could have come from a project, it is not profile material — it is an intake answer, and it gets asked again.
+
+**The test, when unsure:** would this fact still be true if the user abandoned every project they have and started something unrelated tomorrow? Yes → profile. No → project context.
+
+So *"I own a Tripo subscription"* is profile material and *"this game uses Tripo for characters"* is not. Never write to the profile yourself — propose the change and let the keeper agent handle it, or tell the user what you would record.
+
+Full specification: `bootstrap/spec/10-profile.md` in the [claude-gamedev-skills repo](https://github.com/ThiinkMG/claude-gamedev-skills).

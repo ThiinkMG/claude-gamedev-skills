@@ -1,5 +1,5 @@
 {
-  "bootstrap_version": "1.0.0",
+  "bootstrap_version": "1.1.0",
   "spec_version": 1,
   "generated": "2026-12-01",
   "repo": "https://github.com/ThiinkMG/claude-gamedev-skills",
@@ -21,7 +21,9 @@
     "spec/06-write.md",
     "spec/07-handoff.md",
     "spec/08-platforms.md",
+    "spec/10-profile.md",
     "spec/12-uninstall.md",
+    "spec/15-privacy.md",
     "checks/preflight.md"
   ],
   "installs": [
@@ -60,13 +62,13 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "sha256": "0078e976a34a1e2244e1ad525800723153d2a0608f93245110b093748cee9cc9",
-      "bytes": 1897
+      "sha256": "062217ea43f40249ce312bdf0c27ca28f55163f5e4ab7862cf76b7ef8221157b",
+      "bytes": 3859
     },
     {
       "path": "INSTALL.md",
-      "sha256": "0dd8445285709029a6e8ea56dd5f487bb749ee6cf165c6177283dcf95e3bcb66",
-      "bytes": 7756
+      "sha256": "359992d3e1f324e165bbf62b43e2f39d048a875026398adf105232551a1aa148",
+      "bytes": 8089
     },
     {
       "path": "LICENSE",
@@ -130,8 +132,8 @@
     },
     {
       "path": "skills/ai-gamedev-workflow/SKILL.md",
-      "sha256": "e92e6f5d7725783c310c3be4158fa15c9c25dbaa16f4d5efe6e38a9c03a13c1b",
-      "bytes": 9397
+      "sha256": "bacb53ea246853909cfcdbafaaca7868ee5bd974c2b112380cdf19cfeb6dbeba",
+      "bytes": 11662
     },
     {
       "path": "skills/start-game-dev/SKILL.md",
@@ -184,14 +186,79 @@
       "bytes": 3409
     },
     {
+      "path": "spec/10-profile.md",
+      "sha256": "cd48feeb83ae2ba49546853eb98177890a710ddb09eb9f54708a88e9d5508b60",
+      "bytes": 7384
+    },
+    {
       "path": "spec/12-uninstall.md",
       "sha256": "a264e161a66ad28b2c365d9b4e0af0e5d71f41109770851bf64b268237a1f3f9",
       "bytes": 4374
     },
     {
+      "path": "spec/15-privacy.md",
+      "sha256": "bb85c392f9bd7021c195ec3946b64e53d585cabf585e440a0985cbeb0bd48b35",
+      "bytes": 5043
+    },
+    {
+      "path": "templates/agents/gamedev-profile-keeper.md.tmpl",
+      "sha256": "c0cff2d416663f116130614b576f8b9e833a447e2b90fe18b7f801a65a3157c9",
+      "bytes": 4964
+    },
+    {
       "path": "templates/platform/webchat/PASTE-KIT.md.tmpl",
       "sha256": "9daffda35e67e548ce2518cd6aea4e93eb821edfb74a9f9f483b1df5698a9c0c",
       "bytes": 2817
+    },
+    {
+      "path": "templates/profile/.gitignore.tmpl",
+      "sha256": "8209e20288f634b1ac9997a617f5e33425f07e930bd4f62bd9cbeff2e6d53480",
+      "bytes": 198
+    },
+    {
+      "path": "templates/profile/README.md.tmpl",
+      "sha256": "e4d4ced77076fc9b40ac17ae7a729ce5d3ceface1187f8a6bf5b286e5bb8b511",
+      "bytes": 2639
+    },
+    {
+      "path": "templates/profile/decisions.md.tmpl",
+      "sha256": "1866b34ff6ca9599869af92185ab5aca33f34d38251f2897ddeaeff25f11dee0",
+      "bytes": 897
+    },
+    {
+      "path": "templates/profile/environment.md.tmpl",
+      "sha256": "fe89f8c7eb1aaa63eca7711298f175047bdc4d097552efda0b4c1a43ca9d17d0",
+      "bytes": 1029
+    },
+    {
+      "path": "templates/profile/experience.md.tmpl",
+      "sha256": "8ebbf3cea7ec302f3fa339e8a9233dc74b90d905574d4ef8ba99527730045cdf",
+      "bytes": 1311
+    },
+    {
+      "path": "templates/profile/goals.md.tmpl",
+      "sha256": "5114c0e8d1cf22afd96ffc7600f4798c0d4554f391a759b77f01c5663f10437f",
+      "bytes": 1421
+    },
+    {
+      "path": "templates/profile/identity.md.tmpl",
+      "sha256": "56f77332d6920cc02f21bd016a2026a009dc7e191ad7a29a2db5681e4d969d80",
+      "bytes": 482
+    },
+    {
+      "path": "templates/profile/profile.json.tmpl",
+      "sha256": "01d3837a203d6e099c2eb8aa29e128e39718c922f7f4be810396fc6da217de35",
+      "bytes": 676
+    },
+    {
+      "path": "templates/profile/stack-and-accounts.md.tmpl",
+      "sha256": "1a0d37dc6991fa02b4fc3b11aa589824ef9e9e6d90ffecac2ea671e944b7cd0a",
+      "bytes": 1648
+    },
+    {
+      "path": "templates/profile/working-style.md.tmpl",
+      "sha256": "b62000070431a46501b00b70f44e89ed44b6c21460d443c041226bb1995d8332",
+      "bytes": 1659
     },
     {
       "path": "templates/state/config.json.tmpl",

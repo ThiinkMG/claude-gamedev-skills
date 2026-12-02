@@ -1,0 +1,24 @@
+# Environment
+
+<!-- claude-gamedev-skills bootstrap v{{BOOTSTRAP_VERSION}} · {{DATE}} · spec 1 -->
+
+Detected at setup on {{DATE}}, and refreshed whenever setup runs again.
+
+`NOT ASSESSED` means the check could not run here. That is a finding, not a failure — and it never defaults to the convenient answer.
+
+| | |
+|---|---|
+| OS | {{OS}} |
+| Architecture | {{ARCH}} |
+| GPU / VRAM | {{GPU}} |
+| RAM | {{RAM}} |
+| Python | {{PYTHON}} |
+| git | {{GIT}} |
+| ffmpeg | {{FFMPEG}} |
+| 1Password CLI (`op`) | {{OP_CLI}} |
+
+## What this gates
+
+**Local-model routes need real VRAM.** The free open-weight 3D generators want roughly 10 GB for shape work and over 20 GB for texturing, and one of them is Linux-only. If your GPU reads `NOT ASSESSED` or sits below that, hosted tools are the honest recommendation — a local pipeline should not be offered as though it were free.
+
+**`ffmpeg` and `op` being absent switches specific documented features off.** That gets recorded rather than worked around, so nothing silently half-works.

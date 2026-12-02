@@ -60,6 +60,24 @@ jobs:
               bad = keys & AGENT_ONLY
               if bad:
                   print(f"::error file={p}::{sorted(bad)} are agent keys. A skill uses allowed-tools, not tools."); fail = True
+
+          # And the mirror of that mistake: an AGENT template must never use
+          # allowed-tools. An agent that does loads fine and can then do nothing,
+          # which is the easiest error to make here and the hardest to spot.
+          for p in glob.glob("bootstrap/templates/agents/*.tmpl"):
+              s = io.open(p, encoding="utf-8").read()
+              if not s.startswith("---"):
+                  print(f"::error file={p}::agent template must start with --- on line 1"); fail = True; continue
+              keys = set(re.findall(r"^([A-Za-z-]+):", s.split("---", 2)[1], re.M))
+              if "allowed-tools" in keys:
+                  print(f"::error file={p}::agents use 'tools:', never 'allowed-tools:'"); fail = True
+              for k in ("argument-hint", "user-invocable", "disable-model-invocation"):
+                  if k in keys:
+                      print(f"::error file={p}::'{k}' is a skill key and has no meaning on an agent"); fail = True
+              if "name" not in keys or "description" not in keys:
+                  print(f"::error file={p}::agent frontmatter needs name and description"); fail = True
+
+          print("frontmatter checked")
           sys.exit(1 if fail else 0)
           PY
 
