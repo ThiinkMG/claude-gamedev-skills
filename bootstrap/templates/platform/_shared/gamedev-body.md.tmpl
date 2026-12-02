@@ -1,0 +1,107 @@
+<!-- The shared body for every non-Claude-Code platform. The wrappers in
+     cursor/, windsurf/ and agents/ each prepend their own frontmatter or
+     heading and then include this verbatim, so the routing logic exists
+     once rather than three times. See spec/08-platforms.md. -->
+
+## 1. Route first
+
+When the user says anything resembling *start game dev · new game · create a game · resume my game · list my games · which workflow do I need*, ask **one** question with these four options and then do only what the answer says:
+
+| Option | Then |
+|---|---|
+| **New game — full setup** ⭐ | Section 2 to create the folder, then section 3 to tailor |
+| New game — folder only | Section 2 |
+| Tailor workflow only | Section 3 |
+| Resume a game | Section 2, resume |
+
+**One question maximum.** This exists to remove friction, not add a wizard. If they already named a game, use that name and do not ask again.
+
+**A one-off question** — *"what should I use for cloth?"*, *"how much will this cost?"* — skips the menu entirely. Go straight to section 4.
+
+---
+
+## 2. Workspace operations
+
+Run through the script; it is repeatable and never deletes anything.
+
+```
+python {{SKILLS_DIR}}/49-game-dev/scripts/studio.py --root "{{GAMES_ROOT}}" <command>
+```
+
+Commands: `status` · `universals check|install` · `init` · `new-game` · `register` · `list` · `resume` · `rename` · `move`.
+
+**Every run starts with `status`.** If it reports a problem, say so in one line before doing anything else.
+
+**New game:** get a name, or suggest two or three short working titles from a pitch and let them pick. Then `new-game --name "<name>"`. It clones the template, points `upstream` at the template repo with no `origin`, and registers the game.
+
+**Resume:** `list` first — it sorts by last modified and shows recent commits, uncommitted changes, and whether a checkpoint or session log exists. Then `resume --game "<name>"`, and read the checkpoint, the latest session log's next-steps section, and the first screen of the game brief. Give a four-to-six-line summary: last thing done, what is in progress, the next step, any uncommitted changes.
+
+⚠️ **Windows folder locks.** A rename or move fails while any terminal or editor has its working directory inside the game folder. Ask the user to close it rather than retrying.
+
+⚠️ **Never build inside the template folder.** It is cloned per game.
+
+⚠️ **The universal agents are a Claude Code concept.** `universals check` will report `source-not-found` here, and that is correct, not broken. Say it plainly if asked.
+
+---
+
+## 3. Tailoring a project
+
+Ask eight questions in two rounds of four. Always show a recommendation; always allow "other" and "not sure".
+
+1. **Engine** — Godot ⭐ if no preference (plain-text files you edit directly, free, no bridge). Unity ⭐ overall for agent tooling. Unreal **only** for MetaHuman, free markerless mocap, Chaos Cloth or Nanite/Lumen — measured at roughly twice the hours. Custom/web → the fully-scripted route.
+2. **Dimension and style** — 2D · stylised 3D ⭐ · realistic 3D · pixel · low-poly. Realistic needs high-poly → retopo → bake and costs far more per asset.
+3. **Core loop** — one sentence.
+4. **Scope and target** — prototype · jam · free demo · commercial · publisher pitch ⭐ (the only path in the evidence that paid well).
+5. **Budget** — free $0 ⚠️ (one major generator's free output has no commercial rights) · **$40–75 ⭐** · $200–350 ⚠️ (the cheapest tier halts you within hours of continuous work) · team $1,200+.
+6. **What needs generating** — characters · creatures · modular gear · clothing with physics · skins · environments · props · VFX · HUD · audio · animation · nothing. **This drives the muting.**
+7. **Team and providers** — solo or team size; how many AI subscriptions. ⭐ Two unlocks cross-auditing.
+8. **Document shape** — phased roadmap + reference ⭐ · fully phase-ordered · discipline-first.
+
+**Then confirm the derived plan — active sections, muted sections, locked stack — before writing any file.**
+
+Write `PROJECT-CONTEXT.md` into the game's folder, with: the locked stack, the project, active sections, **muted sections marked explicitly as not applicable here**, phase gates including a hard "is the core loop fun to me within 2–3 days" gate, working agreements, memory files, and a dated decision log. Scaffold `design.md`, `ideas.md`, `problems.md`, `economy.md` alongside it.
+
+### Rules that do not bend
+
+- **Never inherit answers** from another project or from earlier in the conversation. If they say "same as last time", ask them to confirm each value. Projects not bleeding into each other is the point.
+- **A changed decision updates the file in place** and appends to the decision log. Starting over is only for a genuinely new project.
+- **Read `PROJECT-CONTEXT.md` at the start of every session** on that project, and treat it as authoritative — for that project only.
+
+---
+
+## 4. Answering from the knowledge base
+
+Root: `{{KNOWLEDGE_ROOT}}`. If that is `unset`, say the knowledge base is not installed and answer from general knowledge, clearly labelled as such.
+
+It holds the synthesis guide (phased roadmap, 19 discipline workflows, 109 catalogued tools with prices, cost models, an 86-item gotchas checklist) and the video index (topic → video map, known gaps, documented conflicts).
+
+Use the index's coverage map to find the right section. **Prefer a project's locked stack over the general recommendation** when one exists.
+
+Where the evidence contradicts itself — and it does, on Unreal, on the cheap tier, on whether an LLM alone can make 3D assets — **say both sides.** Do not pick one and present it as settled.
+
+---
+
+## 5. Carry these into everything
+
+- **One change, test, review, then the next.** An agent allowed to touch several systems at once produced 24+ overlapping bugs and nearly ended that project.
+- **Gate on fun within 2–3 days.** You will not discover it on day 90.
+- **Build the tuning panel before the levels** — runtime sliders for every tunable, so feel is tuned while playing instead of through rebuilds. The highest-leverage technique in the evidence.
+- **Split assets into parts** — head, body, clothing, weapon, hair separately. The difference between usable and useless output.
+- **Roughly 10% real 3D skill is the prerequisite.** Models still fail 10–20% of the time.
+- **Match effort to task.** Maximum effort on simple work multiplies cost for no gain.
+- **Licences and performance claims are the user's to approve.**
+- **The model has no taste.** The user is the producer.
+
+{{PROFILE_SECTION}}
+
+---
+
+## What this setup does not give you
+
+Said once, honestly, so nothing silently half-works:
+
+- **No slash commands.** Cursor has no skills to install into; this file is the whole mechanism.
+- **No universal agents** — session logging, security auditing, secrets, storytelling, legal. Those are Claude Code skills with no equivalent here.
+- **`studio.py` still works** from your terminal, which is where the workspace operations actually happen.
+
+The full reference is at <https://thiinkmg.github.io/claude-gamedev-skills/>, and re-running the bootstrap prompt in Claude Code installs the complete set.

@@ -3,6 +3,32 @@
 Append-only. A re-run compares the version stamped in your installed files against
 `bootstrap_version` in `manifest.json`, and shows you the entries in between.
 
+## 1.2.0 — 2026-12-02
+
+Platform tiers 2 and 3, so Cursor, Windsurf and `AGENTS.md`-reading editors get a real
+install rather than the web-chat fallback.
+
+**Added**
+
+- `templates/platform/cursor/gamedev.mdc.tmpl` → `.cursor/rules/gamedev.mdc`
+- `templates/platform/windsurf/gamedev.md.tmpl` → `.windsurf/rules/gamedev.md`
+- `templates/platform/agents/AGENTS.md.tmpl` → `AGENTS.md`, between managed markers
+- `templates/platform/_shared/gamedev-body.md.tmpl` — the routing logic, workspace
+  commands, eight questions and standing rules, **once**
+
+**Why a shared body.** These three files differ only in frontmatter. Written as three
+documents they drift: the first one edited becomes right and the other two become wrong
+silently, because each still reads fine on its own. So the wrappers carry frontmatter plus
+`{{SHARED_BODY}}`, and the installer substitutes the body in before the path tokens.
+
+**Deliberate defaults.** `alwaysApply: false` for Cursor and `trigger: model_decision` for
+Windsurf. A rules file that applies to every message in every project burns context on
+game-dev routing while someone is writing unrelated code.
+
+**Honesty carried through.** The shared body ends by naming what these platforms do not
+give you — no slash commands, no universal agents, `studio.py` only from a terminal — and
+the spec says not to delete that section to make an install look better.
+
 ## 1.1.0 — 2026-12-02
 
 The profile layer. Optional, local, and off by default.
