@@ -13,7 +13,7 @@ The skills ship with defaults that suit a solo developer on Windows building gam
 
 ## 1. Point the skills at your own folders
 
-The paths are hardcoded. This is the first thing most people need.
+> ✅ **The installer does this for you now.** Paths in the distributed source are tokens that [the bootstrap](bootstrap.md) fills in from your answers, and `studio.py` resolves its root at runtime from `--root`, then `$GAMEDEV_GAMES_ROOT`, then your config. Use the prompt below only if you installed by hand, or to move an existing install.
 
 ```text
 Two of my game-dev skills have hardcoded paths that don't match my setup.

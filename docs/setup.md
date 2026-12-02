@@ -1,5 +1,7 @@
 # Quick Setup Guide
 
+> ⚡ **Would you rather have this done for you?** [Paste one prompt](bootstrap.md) and your AI installs everything, tailored to you — with a dry-run option and an uninstaller. This page is the manual route, and the way to verify what the installer did.
+
 **Goal: by the end of this page you will have the skills installed and have run your first workflow.** It takes about ten minutes, and you don't need an engine, an account or an API key to finish it.
 
 Everything here was checked against the official documentation at <https://code.claude.com/docs/en/skills>. Where this guide and the official docs disagree, trust the docs — they move.

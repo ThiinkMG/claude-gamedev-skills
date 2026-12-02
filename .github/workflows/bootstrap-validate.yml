@@ -1,0 +1,118 @@
+name: Validate bootstrap
+
+# The distributable source must never contain a personal path, and the manifest
+# must match the files it claims to describe. Both are easy to break by hand and
+# invisible in review, so they are checked here instead.
+
+on:
+  push:
+    branches: [main]
+    paths: ["bootstrap/**", ".github/workflows/bootstrap-validate.yml"]
+  pull_request:
+    paths: ["bootstrap/**", ".github/workflows/bootstrap-validate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No personal paths in the distributable source
+        run: |
+          if grep -rInE 'C:\\\\Users|[A-Z]:\\\\[0-9]|/Users/[a-z]|/home/[a-z]+/' \
+               bootstrap/skills bootstrap/knowledge bootstrap/templates; then
+            echo "::error::A personal path reached the distributable source. Replace it with a token - see bootstrap/spec/09-paths.md"
+            exit 1
+          fi
+          echo "clean"
+
+      - name: studio.py parses, and has no default root
+        run: |
+          python3 -c "import ast,io; ast.parse(io.open('bootstrap/skills/49-game-dev/scripts/studio.py',encoding='utf-8').read())"
+          if grep -qn 'DEFAULT_ROOT' bootstrap/skills/49-game-dev/scripts/studio.py; then
+            echo "::error::DEFAULT_ROOT is back. The root must resolve at runtime via resolve_root() and fail loudly - never default to anyone's path."
+            exit 1
+          fi
+          grep -q 'def resolve_root' bootstrap/skills/49-game-dev/scripts/studio.py \
+            || { echo "::error::resolve_root() is missing from studio.py"; exit 1; }
+          grep -q 'def _plugin_cache' bootstrap/skills/49-game-dev/scripts/studio.py \
+            || { echo "::error::_plugin_cache() is missing - the plugin cache must be resolved per OS"; exit 1; }
+          echo "ok"
+
+      - name: Skill frontmatter uses the skill key set, not the agent one
+        run: |
+          python3 - <<'PY'
+          import glob, io, re, sys
+          AGENT_ONLY = {"tools", "maxTurns", "disallowedTools", "memory", "isolation"}
+          fail = False
+          for p in glob.glob("bootstrap/skills/*/SKILL.md"):
+              s = io.open(p, encoding="utf-8").read()
+              if not s.startswith("---"):
+                  print(f"::error file={p}::SKILL.md must start with --- on line 1"); fail = True; continue
+              fm = s.split("---", 2)[1]
+              keys = set(re.findall(r"^([A-Za-z-]+):", fm, re.M))
+              if "name" not in keys or "description" not in keys:
+                  print(f"::error file={p}::frontmatter needs name and description"); fail = True
+              bad = keys & AGENT_ONLY
+              if bad:
+                  print(f"::error file={p}::{sorted(bad)} are agent keys. A skill uses allowed-tools, not tools."); fail = True
+          sys.exit(1 if fail else 0)
+          PY
+
+      - name: Manifest matches the files on disk
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, os, sys
+          os.chdir("bootstrap")
+          m = json.load(io.open("manifest.json", encoding="utf-8"))
+          fail = False
+          listed = {f["path"] for f in m["files"]}
+
+          def digest(path):
+              # Read with universal newlines, so CRLF becomes LF before hashing.
+              # A Windows working copy and a Linux checkout hold different bytes
+              # for the same committed content, so a raw byte hash can never
+              # agree across the two.
+              text = io.open(path, encoding="utf-8", newline=None).read()
+              return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+          for f in m["files"]:
+              if not os.path.exists(f["path"]):
+                  print(f"::error::manifest lists {f['path']}, which does not exist"); fail = True; continue
+              if digest(f["path"]) != f["sha256"]:
+                  print(f"::error file=bootstrap/{f['path']}::sha256 differs from the manifest. Regenerate it."); fail = True
+          on_disk = set()
+          for root, dirs, names in os.walk("."):
+              dirs[:] = [d for d in dirs if d != ".git"]
+              for n in names:
+                  p = os.path.join(root, n).replace("\\", "/").lstrip("./")
+                  if p != "manifest.json":
+                      on_disk.add(p)
+          for p in sorted(on_disk - listed):
+              print(f"::error::{p} is not in the manifest. Regenerate it."); fail = True
+          print(f"{len(listed)} files checked")
+          sys.exit(1 if fail else 0)
+          PY
+
+      - name: Every relative link in the spec resolves
+        run: |
+          python3 - <<'PY'
+          import glob, io, os, re, sys, urllib.parse
+          fail = False
+          # Template files are skipped: their relative links are written for the
+          # destination the template is copied to, not for the template's own path.
+          for p in glob.glob("bootstrap/**/*.md", recursive=True):
+              if "template" in p.lower() or p.endswith(".tmpl"):
+                  continue
+              base = os.path.dirname(p)
+              for link in re.findall(r"\]\((?!https?:|mailto:|#)([^)]+)\)", io.open(p, encoding="utf-8").read()):
+                  t = os.path.normpath(os.path.join(base, urllib.parse.unquote(link.split("#")[0])))
+                  if not os.path.exists(t):
+                      print(f"::error file={p}::broken relative link: {link}"); fail = True
+          print("links checked")
+          sys.exit(1 if fail else 0)
+          PY

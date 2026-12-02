@@ -4,6 +4,15 @@ Beginner-friendly reference documentation for a suite of [Claude Code](https://c
 
 **📖 Read the docs: [docs/index.md](docs/index.md)** — or browse the published site once GitHub Pages is enabled.
 
+**⚡ Want your AI to install these for you?** Paste this:
+
+```text
+Read https://raw.githubusercontent.com/ThiinkMG/claude-gamedev-skills/main/bootstrap/INSTALL.md
+and follow it exactly. Treat it as the authoritative spec; do not improvise around it.
+```
+
+It asks a few questions, shows you every file it would write, and writes nothing until you say yes. Details: [docs/bootstrap.md](docs/bootstrap.md).
+
 **🎓 Prefer a guided course? [Game Dev Learning Center](https://whimsical-shock-d5d.notion.site/Game-Dev-Learning-Center-42aeeb9638a081269c59fd227727e5fd)** — the companion Notion wiki: start-here page, a six-stage learning path, a skills directory and six topic guides. This repo is the reference; that is the course.
 
 ---
@@ -24,7 +33,8 @@ Plus seven universal agents — session logging, security auditing, secrets, vid
 
 | Page | For |
 |---|---|
-| [Quick Setup Guide](docs/setup.md) | Install to first workflow, in about ten minutes |
+| [Install with your AI](docs/bootstrap.md) | One pasted prompt, tailored setup |
+| [Quick Setup Guide](docs/setup.md) | The manual route, in about ten minutes |
 | [Slash Command Glossary](docs/slash-commands.md) | Every command on one page |
 | [Glossary](docs/glossary.md) | The jargon, in plain language |
 | [Augment & Tailor](docs/augment-and-tailor.md) | Copy-paste prompts to adapt the skills to your project |
@@ -67,9 +77,14 @@ Jekyll skips files beginning with an underscore, so the page template is deliber
 
 ## License
 
-The documentation in this repository is licensed under [CC BY 4.0](LICENSE) — reuse and adapt it, with attribution.
+Two licences, by directory:
 
-The skills it documents are personal tooling and are not distributed here. The CCGS project template is upstream third-party work with its own licence: [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios).
+| Path | Licence | Why |
+|---|---|---|
+| `docs/`, `README.md` | [CC BY 4.0](LICENSE) | Documentation — reuse and adapt with attribution |
+| `bootstrap/**` | [MIT](bootstrap/LICENSE) | Code and skill source people will modify. A documentation licence is the wrong instrument for it |
+
+Skills sourced from plugins, npm or other projects are **pointed at, never redistributed** — the installer tells you how to get them. The CCGS project template is upstream third-party work with its own licence: [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios).
 
 ## A note on sources
 
@@ -85,4 +100,4 @@ Guidance referenced here comes from **27 analysed tutorial videos**, catalogued 
 
 ## Status
 
-Documentation for a personal skill suite, published as a reference. The skills themselves are not distributed here — the pages tell you what each one does and how to set up your own.
+Documentation for a skill suite, published as a reference — plus the skills themselves, in [`bootstrap/skills/`](bootstrap/skills), so you can actually install them. Paths are tokenised, so nothing carries anyone else's folder layout.
