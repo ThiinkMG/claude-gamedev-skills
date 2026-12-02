@@ -1,5 +1,5 @@
 {
-  "bootstrap_version": "1.1.0",
+  "bootstrap_version": "1.2.0",
   "spec_version": 1,
   "generated": "2026-12-01",
   "repo": "https://github.com/ThiinkMG/claude-gamedev-skills",
@@ -62,8 +62,8 @@
   "files": [
     {
       "path": "CHANGELOG.md",
-      "sha256": "062217ea43f40249ce312bdf0c27ca28f55163f5e4ab7862cf76b7ef8221157b",
-      "bytes": 3859
+      "sha256": "b6982bf8192a4b1439b6dbac7896f8ab3c895f25f1923de7ad26a8798197e003",
+      "bytes": 5259
     },
     {
       "path": "INSTALL.md",
@@ -99,6 +99,11 @@
       "path": "knowledge/PROJECT-INTAKE.md",
       "sha256": "1510b4697ff2050de5061270a83d323d8e88676a1da111c3aefaf4d6548c0373",
       "bytes": 7472
+    },
+    {
+      "path": "knowledge/README.md",
+      "sha256": "0c70e8508eff83b005d150456dcda29ffb706561c02cb36647576229644e9646",
+      "bytes": 2501
     },
     {
       "path": "knowledge/VIDEO-INDEX.md",
@@ -177,8 +182,8 @@
     },
     {
       "path": "spec/08-platforms.md",
-      "sha256": "ca72410b5e8708a141795c345b8bf0c5c190e96d1008a416393d7ba4df13801d",
-      "bytes": 5050
+      "sha256": "3721a8f7f6f8fa9f1ef7b8c847b20afd282660c2b1cd93756b2b42b2c5758bff",
+      "bytes": 7162
     },
     {
       "path": "spec/09-paths.md",
@@ -206,9 +211,29 @@
       "bytes": 4964
     },
     {
+      "path": "templates/platform/agents/AGENTS.md.tmpl",
+      "sha256": "0d1da9b072268abd9ce4e9f5cb7624dd27d186baa8cc68f8db6a5b2ff910c832",
+      "bytes": 1032
+    },
+    {
+      "path": "templates/platform/cursor/gamedev.mdc.tmpl",
+      "sha256": "1222618e5ea8e3c231e35e4852dcd044bd25e82154dbcde428e867e4a70c2e4c",
+      "bytes": 692
+    },
+    {
       "path": "templates/platform/webchat/PASTE-KIT.md.tmpl",
       "sha256": "9daffda35e67e548ce2518cd6aea4e93eb821edfb74a9f9f483b1df5698a9c0c",
       "bytes": 2817
+    },
+    {
+      "path": "templates/platform/windsurf/gamedev.md.tmpl",
+      "sha256": "271cfc6f1ad9024ef6776ff54db0bdd05f187636881b72061fdb356647f5b2ac",
+      "bytes": 699
+    },
+    {
+      "path": "templates/platform/_shared/gamedev-body.md.tmpl",
+      "sha256": "7b35fd77f235ca432c653b9d9a8ebe6b457271b8cfe69ac7b69911feb5f1e78b",
+      "bytes": 7295
     },
     {
       "path": "templates/profile/.gitignore.tmpl",

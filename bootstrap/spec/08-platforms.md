@@ -74,6 +74,36 @@ That last clause matters: guessing a config filename produces a file nobody read
 
 ---
 
+## How the tier 2 and 3 files are assembled
+
+The routing logic, the workspace commands, the eight questions and the standing rules are **identical** across Cursor, Windsurf and an `AGENTS.md` tool. Only the frontmatter differs. So they are not three documents:
+
+```
+templates/platform/
+  _shared/gamedev-body.md.tmpl     the whole body, once
+  cursor/gamedev.mdc.tmpl          frontmatter + {{SHARED_BODY}}
+  windsurf/gamedev.md.tmpl         frontmatter + {{SHARED_BODY}}
+  agents/AGENTS.md.tmpl            managed markers + {{SHARED_BODY}}
+```
+
+**To write one:** take the wrapper, replace `{{SHARED_BODY}}` with the contents of `_shared/gamedev-body.md.tmpl` verbatim, then substitute the path tokens in the result. Two substitutions, in that order.
+
+Why it is built this way: three copies of the same routing logic drift. The first to be edited becomes right and the other two become wrong, silently, because each file still reads fine on its own.
+
+| Tier | Wrapper | Written to | Frontmatter |
+|---|---|---|---|
+| 2 | `cursor/gamedev.mdc.tmpl` | `.cursor/rules/gamedev.mdc` | `description`, `alwaysApply: false` |
+| 2 | `windsurf/gamedev.md.tmpl` | `.windsurf/rules/gamedev.md` | `trigger: model_decision`, `description` |
+| 3 | `agents/AGENTS.md.tmpl` | `AGENTS.md`, between managed markers | None — plain Markdown |
+
+⚠️ **`alwaysApply: false` and `trigger: model_decision` are deliberate.** A rules file that applies to every message in every project burns context on game-dev routing while someone is writing unrelated code. Let the model decide when it is relevant.
+
+⚠️ **The `AGENTS.md` block is bounded by markers**, like tier 1's `CLAUDE.md` block. Replace only between them. If the file exists without them, append. **Never rewrite content outside the markers** — that file is usually the person's own work.
+
+⚠️ **Tier 2 and 3 get the same honesty obligations as every tier.** The body ends with a section naming what the platform does not give them: no slash commands, no universal agents, and `studio.py` only from a terminal. Do not delete it to make the install look better.
+
+---
+
 ## Tier 4 — web chat, no filesystem
 
 **Evidence:** no write access, or no shell. ChatGPT, Gemini, Claude.ai without a connected filesystem.
